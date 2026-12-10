@@ -1,7 +1,7 @@
 {
   "name": "steadybit",
-  "version": "0.1.0",
-  "description": "Explore your systems, assess service reliability, design and run chaos experiments, and explain experiment runs in Steadybit.",
+  "version": "0.2.0",
+  "description": "Install the Steadybit agent, explore your systems, assess service reliability, design and run chaos experiments, and explain experiment runs in Steadybit.",
   "author": {
     "name": "Steadybit",
     "url": "https://steadybit.com"

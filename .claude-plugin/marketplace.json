@@ -9,7 +9,7 @@
     {
       "name": "steadybit",
       "source": "./",
-      "description": "Explore your systems, assess service reliability, design and run chaos experiments, and explain experiment runs in Steadybit."
+      "description": "Install the Steadybit agent, explore your systems, assess service reliability, design and run chaos experiments, and explain experiment runs in Steadybit."
     }
   ]
 }

@@ -93,6 +93,11 @@ that the system keeps working. Everything you see is scoped to the signed-in use
 and change things for every team. Use them only when the user explicitly asks. Confirm a deletion first: it also
 removes the experiments the platform created from that template for services.
 
+Installing the Steadybit agent (`get_agent_installation`, `create_agent_key_link`, `complete_agent_installation`) also
+needs the tenant admin role. It runs commands in the user's shell and changes their systems: use it only when the user
+asks to install the agent or connect their own systems, or accepts the installation `get_started` offers, and follow
+the `guidance` of `get_agent_installation` step by step.
+
 ## Links
 
 Use the `uiUrl` a tool returns. To build another link, read `steadybit://docs/platform-urls` first; never guess a

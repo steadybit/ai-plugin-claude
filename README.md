@@ -4,6 +4,9 @@
 pod failures into their own systems and check that those systems keep working. This plugin connects Claude to your
 Steadybit account so you can work with it in conversation:
 
+- Install the Steadybit agent into a Kubernetes cluster (also a local one, optionally with Steadybit's shopping demo),
+  on hosts, in Docker or on Amazon ECS: Claude checks what the platform needs, asks before every step that changes your
+  systems and runs the commands in your shell.
 - Explore your environments, teams and targets (hosts, containers, Kubernetes resources, cloud resources) and the
   available attacks, checks and load tests.
 - Assess reliability: service risk scores, reliability advice, and trends of experiment runs and risk over time.
@@ -16,6 +19,10 @@ Install the plugin, connect Steadybit (you sign in with your Steadybit account; 
 trial with sample data on the way) and ask:
 
 > Get me started with Steadybit
+
+or, to connect your own systems:
+
+> Help me install the Steadybit agent
 
 In Claude Code:
 
@@ -36,7 +43,8 @@ Then run `/mcp`, pick `steadybit` and sign in, or start with `/steadybit:get-sta
 | `.claude-plugin/` | Plugin manifest and the marketplace this repository serves |
 
 Every action uses your own Steadybit permissions, and running an experiment injects real faults, so Claude asks for
-confirmation before each run. More on the MCP server: [Remote MCP server](https://docs.steadybit.com/integrate-with-steadybit/remote-mcp-server).
+confirmation before each run. Installing the agent needs the tenant admin role; the agent key never appears in the
+conversation, a one-time link brings it straight into the command that needs it. More on the MCP server: [Remote MCP server](https://docs.steadybit.com/integrate-with-steadybit/remote-mcp-server).
 
 ## License
 
