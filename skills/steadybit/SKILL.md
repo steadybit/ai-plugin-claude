@@ -39,9 +39,11 @@ that the system keeps working. Everything you see is scoped to the signed-in use
 
 ## Reliability questions
 
-- "What should we test?" → `get_reliability_advice` for an environment, and `suggest_experiments`. Suggestions are
-  generated in the background: on `PENDING`, call again after about 30 seconds; a terminal status (e.g. `NO_TARGETS`)
-  explains why there are none.
+- "What should we test?" → `get_reliability_advice` for an environment, and `get_experiment_suggestions`. On `NONE`
+  there are none yet: offer to generate them with `generate_experiment_suggestions`, which replaces the suggestions the
+  Steadybit UI shows, so only on the user's go. They are generated in the background: while
+  `get_experiment_suggestions` returns `PENDING`, call it again after about 30 seconds; another status (e.g.
+  `NO_TARGETS`) explains why there are none.
 - "How risky is service X?" → `search_services`, then `get_service` for the risk breakdown.
 - Trends → `get_service_risk_report` (risk over time) and `get_execution_report` (runs over time; `groupBy=transition`
   shows issues found and fixed).
@@ -49,7 +51,7 @@ that the system keeps working. Everything you see is scoped to the signed-in use
 ## Designing experiments
 
 1. Clarify the goal: which system, which fault, what should still work (the hypothesis), which environment and team.
-2. Look for something to reuse: `search_experiments`, `list_templates` / `get_template`, `suggest_experiments`.
+2. Look for something to reuse: `search_experiments`, `list_templates` / `get_template`, `get_experiment_suggestions`.
 3. Build the design:
    - From a description or a suggestion's `designerPrompt`: `draft_experiment`. It saves nothing and can take up to two
      minutes. On `NEEDS_CLARIFICATION`, ask the user its question and call it again with a fuller description.
